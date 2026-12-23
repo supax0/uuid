@@ -3,7 +3,6 @@ import std.io.println;
 import uuid;
 import uuid.generate;
 
-
 def main(): int {
     match uuid_v4() with
     | result.err(_) -> { return 1; }

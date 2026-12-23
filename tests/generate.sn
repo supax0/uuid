@@ -1,29 +1,32 @@
-// اختبار: تشغيل
-// أهداف: arm64-darwin,x86_64-linux
-// خروج: 42
 // New UUIDs: v4 and v7 carry their version and the RFC variant, two v4
 // values differ, and v7 values do not go backwards.
+import std.debug.assert;
 import uuid;
 import uuid.generate;
 
-def main(): int {
+@@test
+def version_4_is_random(): unit {
     match uuid_v4() with
-    | result.err(_) -> { return 1; }
+    | result.err(_) -> { assert(false); }
     | result.ok(first) -> {
-        if (uuid_version(&first) != 4) { return 2; };
+        assert(uuid_version(&first) == 4);
         match uuid_variant_of(&first) with
         | صنف_بديل_معرف_فريد.آي_إي_تي_إف -> { }
-        | _ -> { return 3; };
+        | _ -> { assert(false); };
         match uuid_v4() with
-        | result.err(_) -> { return 4; }
-        | result.ok(second) -> { if (uuid_equal(&first, &second)) { return 5; }; };
+        | result.err(_) -> { assert(false); }
+        | result.ok(second) -> { assert(!uuid_equal(&first, &second)); };
     };
+}
+
+@@test
+def version_7_is_ordered_by_time(): unit {
     match uuid_v7() with
-    | result.err(_) -> { return 6; }
+    | result.err(_) -> { assert(false); }
     | result.ok(early) -> {
-        if (uuid_version(&early) != 7) { return 7; };
+        assert(uuid_version(&early) == 7);
         match uuid_v7() with
-        | result.err(_) -> { return 8; }
+        | result.err(_) -> { assert(false); }
         | result.ok(late) -> {
             let a: vector u8 = uuid_bytes(&early);
             let b: vector u8 = uuid_bytes(&late);
@@ -31,10 +34,9 @@ def main(): int {
             let decided: mutable bool = false;
             while (i < 6 && !decided) {
                 if (a[i] < b[i]) { decided := true; }
-                else if (a[i] > b[i]) { return 9; };
+                else if (a[i] > b[i]) { assert(false); };
                 i := i + 1;
             }
         };
     };
-    return 42;
 }

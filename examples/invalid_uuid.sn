@@ -2,7 +2,6 @@
 import std.io.println;
 import uuid;
 
-
 def main(): int {
     let invalid: string = "invalid-uuid";
     match parse_uuid(&invalid) with
