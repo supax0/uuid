@@ -1,5 +1,5 @@
 // Worked ids example: uuid_random.
-import std.io.println;
+import std.io.stdio.println;
 import uuid;
 import uuid.generate;
 

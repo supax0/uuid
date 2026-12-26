@@ -1,5 +1,5 @@
 // Show the canonical nil/max UUID range boundaries.
-import std.io.println;
+import std.io.stdio.println;
 import uuid;
 
 def main(): int {

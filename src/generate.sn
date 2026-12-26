@@ -1,7 +1,7 @@
 استورد معرف_فريد;
-استورد المكتبة.نظام_التشغيل.عشوائية;
-استورد المكتبة.نظام_التشغيل.أخطاء;
-استورد المكتبة.وقت.الوقت;
+استورد المكتبة.نظام.عشوائية;
+استورد المكتبة.نظام.دخ.أخطاء;
+استورد المكتبة.وقت;
 
 // UUID generation (RFC 9562). Kept apart from uuid.sn so parsing and
 // formatting stay usable on targets with no entropy or clock source.

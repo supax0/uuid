@@ -1,6 +1,6 @@
 // Parsing a UUID, reading its version, and printing its canonical form.
-import std.io.println;
-import std.text.number;
+import std.io.stdio.println;
+import std.string.number;
 import uuid;
 
 def main(): int {

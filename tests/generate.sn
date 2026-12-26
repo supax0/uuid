@@ -1,6 +1,6 @@
 // New UUIDs: v4 and v7 carry their version and the RFC variant, two v4
 // values differ, and v7 values do not go backwards.
-import std.debug.assert;
+import std.panicking;
 import uuid;
 import uuid.generate;
 
